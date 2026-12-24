@@ -1,12 +1,50 @@
 "use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Pet = void 0;
-class Pet {
+const typeorm_1 = require("typeorm");
+const pet_species_enum_1 = require("../enums/pet-species.enum");
+let Pet = class Pet {
     id;
     name;
     species;
     birthDate;
     ownerId;
-}
+};
 exports.Pet = Pet;
+__decorate([
+    (0, typeorm_1.PrimaryGeneratedColumn)(),
+    __metadata("design:type", Number)
+], Pet.prototype, "id", void 0);
+__decorate([
+    (0, typeorm_1.Column)(),
+    __metadata("design:type", String)
+], Pet.prototype, "name", void 0);
+__decorate([
+    (0, typeorm_1.Column)({
+        type: 'enum',
+        enum: pet_species_enum_1.PetSpecies,
+        default: pet_species_enum_1.PetSpecies.OTHER,
+    }),
+    __metadata("design:type", String)
+], Pet.prototype, "species", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'timestamp' }),
+    __metadata("design:type", Date)
+], Pet.prototype, "birthDate", void 0);
+__decorate([
+    (0, typeorm_1.Column)(),
+    __metadata("design:type", Number)
+], Pet.prototype, "ownerId", void 0);
+exports.Pet = Pet = __decorate([
+    (0, typeorm_1.Entity)('pets')
+], Pet);
 //# sourceMappingURL=pet.entity.js.map

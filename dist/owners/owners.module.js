@@ -8,13 +8,18 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.OwnersModule = void 0;
 const common_1 = require("@nestjs/common");
+const typeorm_1 = require("@nestjs/typeorm");
 const owners_controller_1 = require("./owners.controller");
+const owner_entity_1 = require("./entities/owner.entity");
+const owners_service_1 = require("./owners.service");
 let OwnersModule = class OwnersModule {
 };
 exports.OwnersModule = OwnersModule;
 exports.OwnersModule = OwnersModule = __decorate([
     (0, common_1.Module)({
-        controllers: [owners_controller_1.OwnersController]
+        imports: [typeorm_1.TypeOrmModule.forFeature([owner_entity_1.Owner])],
+        controllers: [owners_controller_1.OwnersController],
+        providers: [owners_service_1.OwnersService],
     })
 ], OwnersModule);
 //# sourceMappingURL=owners.module.js.map

@@ -8,6 +8,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
+const typeorm_1 = require("@nestjs/typeorm");
 const app_controller_1 = require("./app.controller");
 const app_service_1 = require("./app.service");
 const owners_module_1 = require("./owners/owners.module");
@@ -19,7 +20,22 @@ let AppModule = class AppModule {
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
-        imports: [owners_module_1.OwnersModule, pets_module_1.PetsModule, vet_clinics_module_1.VetClinicsModule, appointments_module_1.AppointmentsModule],
+        imports: [
+            typeorm_1.TypeOrmModule.forRoot({
+                type: 'postgres',
+                host: 'localhost',
+                port: 5432,
+                username: 'postgres',
+                password: 'qwerty123',
+                database: 'vet_clinic_db',
+                autoLoadEntities: true,
+                synchronize: true,
+            }),
+            owners_module_1.OwnersModule,
+            pets_module_1.PetsModule,
+            vet_clinics_module_1.VetClinicsModule,
+            appointments_module_1.AppointmentsModule,
+        ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
     })
