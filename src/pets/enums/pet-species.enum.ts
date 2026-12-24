@@ -6,3 +6,5 @@ export enum PetSpecies {
     FISH = 'FISH',
     OTHER = 'OTHER',
 }
+
+////Task07

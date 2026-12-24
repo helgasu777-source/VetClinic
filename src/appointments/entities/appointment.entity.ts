@@ -9,3 +9,4 @@ export class Appointment {
     petId: number;
     vetClinicId: number;
 }
+////Task07

@@ -4,3 +4,4 @@ export class VetClinic {
     address: string;
     phone: string;
 }
+////Task07

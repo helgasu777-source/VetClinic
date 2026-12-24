@@ -7,3 +7,4 @@ export class Pet {
     birthDate: Date;
     ownerId: number;
 }
+////Task07
