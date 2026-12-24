@@ -1,5 +1,5 @@
 // @ts-ignore
-import { AppointmentStatus } from '../enums/appointment-status.enum';
+import { AppointmentStatus } from '../enums/appointment-status.enums';
 
 export class Appointment {
     id: number;

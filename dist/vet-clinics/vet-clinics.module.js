@@ -8,10 +8,13 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VetClinicsModule = void 0;
 const common_1 = require("@nestjs/common");
+const vet_clinics_controller_1 = require("./vet-clinics.controller");
 let VetClinicsModule = class VetClinicsModule {
 };
 exports.VetClinicsModule = VetClinicsModule;
 exports.VetClinicsModule = VetClinicsModule = __decorate([
-    (0, common_1.Module)({})
+    (0, common_1.Module)({
+        controllers: [vet_clinics_controller_1.VetClinicsController]
+    })
 ], VetClinicsModule);
 //# sourceMappingURL=vet-clinics.module.js.map

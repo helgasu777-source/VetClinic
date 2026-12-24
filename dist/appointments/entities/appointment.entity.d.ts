@@ -1,4 +1,4 @@
-import { AppointmentStatus } from '../enums/appointment-status.enum';
+import { AppointmentStatus } from '../enums/appointment-status.enums';
 export declare class Appointment {
     id: number;
     appointmentDate: Date;

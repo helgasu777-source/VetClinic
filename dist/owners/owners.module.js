@@ -8,10 +8,13 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.OwnersModule = void 0;
 const common_1 = require("@nestjs/common");
+const owners_controller_1 = require("./owners.controller");
 let OwnersModule = class OwnersModule {
 };
 exports.OwnersModule = OwnersModule;
 exports.OwnersModule = OwnersModule = __decorate([
-    (0, common_1.Module)({})
+    (0, common_1.Module)({
+        controllers: [owners_controller_1.OwnersController]
+    })
 ], OwnersModule);
 //# sourceMappingURL=owners.module.js.map
