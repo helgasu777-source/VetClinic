@@ -15,31 +15,23 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.OwnersController = void 0;
 const common_1 = require("@nestjs/common");
 const owner_entity_1 = require("./entities/owner.entity");
+const owners_service_1 = require("./owners.service");
 let OwnersController = class OwnersController {
-    getAll() {
-        const owner1 = new owner_entity_1.Owner();
-        owner1.id = 1;
-        owner1.fullName = 'Иванов Иван Иванович';
-        owner1.phone = '+7-999-111-22-33';
-        owner1.email = 'ivanov@example.com';
-        const owner2 = new owner_entity_1.Owner();
-        owner2.id = 2;
-        owner2.fullName = 'Петрова Анна Сергеевна';
-        owner2.phone = '+7-999-444-55-66';
-        owner2.email = 'petrova@example.com';
-        return [owner1, owner2];
+    ownersService;
+    constructor(ownersService) {
+        this.ownersService = ownersService;
     }
-    getById(id) {
-        const owner = new owner_entity_1.Owner();
-        owner.id = Number(id);
-        owner.fullName = 'Иванов Иван Иванович';
-        owner.phone = '+7-999-111-22-33';
-        owner.email = 'ivanov@example.com';
-        return owner;
+    findAll() {
+        return this.ownersService.findAll();
+    }
+    findById(id) {
+        return this.ownersService.findById(id);
     }
     create(newOwner) {
-        newOwner.id = 3;
-        return newOwner;
+        return {
+            ...newOwner,
+            id: 3,
+        };
     }
 };
 exports.OwnersController = OwnersController;
@@ -47,15 +39,15 @@ __decorate([
     (0, common_1.Get)(),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
-    __metadata("design:returntype", Array)
-], OwnersController.prototype, "getAll", null);
+    __metadata("design:returntype", Promise)
+], OwnersController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", owner_entity_1.Owner)
-], OwnersController.prototype, "getById", null);
+    __metadata("design:paramtypes", [Number]),
+    __metadata("design:returntype", Promise)
+], OwnersController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
@@ -64,6 +56,7 @@ __decorate([
     __metadata("design:returntype", owner_entity_1.Owner)
 ], OwnersController.prototype, "create", null);
 exports.OwnersController = OwnersController = __decorate([
-    (0, common_1.Controller)('owners')
+    (0, common_1.Controller)('owners'),
+    __metadata("design:paramtypes", [owners_service_1.OwnersService])
 ], OwnersController);
 //# sourceMappingURL=owners.controller.js.map

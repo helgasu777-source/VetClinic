@@ -23,6 +23,12 @@ let AppointmentsService = class AppointmentsService {
     constructor(appointmentsRepository) {
         this.appointmentsRepository = appointmentsRepository;
     }
+    async findAll() {
+        return this.appointmentsRepository.find();
+    }
+    async findById(id) {
+        return this.appointmentsRepository.findOne({ where: { id } });
+    }
     async findScheduledAppointments() {
         return this.appointmentsRepository.find({
             where: { status: appointment_status_enum_1.AppointmentStatus.SCHEDULED },

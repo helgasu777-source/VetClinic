@@ -10,6 +10,17 @@ export class OwnersService {
         private readonly ownersRepository: Repository<Owner>,
     ) {}
 
+    // Получить список всех владельцев из PostgreSQL
+    async findAll(): Promise<Owner[]> {
+        return this.ownersRepository.find();
+    }
+
+    // Найти одного владельца по ID
+    async findById(id: number): Promise<Owner | null> {
+        return this.ownersRepository.findOne({ where: { id } });
+    }
+
+    // Кастомный метод из ДЗ №09
     async findByPhone(phone: string): Promise<Owner | null> {
         return this.ownersRepository.findOne({ where: { phone } });
     }

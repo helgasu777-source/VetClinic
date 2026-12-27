@@ -15,35 +15,23 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.PetsController = void 0;
 const common_1 = require("@nestjs/common");
 const pet_entity_1 = require("./entities/pet.entity");
-const pet_species_enum_1 = require("./enums/pet-species.enum");
+const pets_service_1 = require("./pets.service");
 let PetsController = class PetsController {
-    getAll() {
-        const pet1 = new pet_entity_1.Pet();
-        pet1.id = 1;
-        pet1.name = 'Барсик';
-        pet1.species = pet_species_enum_1.PetSpecies.CAT;
-        pet1.birthDate = new Date('2022-05-10');
-        pet1.ownerId = 1;
-        const pet2 = new pet_entity_1.Pet();
-        pet2.id = 2;
-        pet2.name = 'Рекс';
-        pet2.species = pet_species_enum_1.PetSpecies.DOG;
-        pet2.birthDate = new Date('2021-08-20');
-        pet2.ownerId = 2;
-        return [pet1, pet2];
+    petsService;
+    constructor(petsService) {
+        this.petsService = petsService;
     }
-    getById(id) {
-        const pet = new pet_entity_1.Pet();
-        pet.id = Number(id);
-        pet.name = 'Барсик';
-        pet.species = pet_species_enum_1.PetSpecies.CAT;
-        pet.birthDate = new Date('2022-05-10');
-        pet.ownerId = 1;
-        return pet;
+    findAll() {
+        return this.petsService.findAll();
+    }
+    findById(id) {
+        return this.petsService.findById(id);
     }
     create(newPet) {
-        newPet.id = 3;
-        return newPet;
+        return {
+            ...newPet,
+            id: 3,
+        };
     }
 };
 exports.PetsController = PetsController;
@@ -51,15 +39,15 @@ __decorate([
     (0, common_1.Get)(),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
-    __metadata("design:returntype", Array)
-], PetsController.prototype, "getAll", null);
+    __metadata("design:returntype", Promise)
+], PetsController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", pet_entity_1.Pet)
-], PetsController.prototype, "getById", null);
+    __metadata("design:paramtypes", [Number]),
+    __metadata("design:returntype", Promise)
+], PetsController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
@@ -68,6 +56,7 @@ __decorate([
     __metadata("design:returntype", pet_entity_1.Pet)
 ], PetsController.prototype, "create", null);
 exports.PetsController = PetsController = __decorate([
-    (0, common_1.Controller)('pets')
+    (0, common_1.Controller)('pets'),
+    __metadata("design:paramtypes", [pets_service_1.PetsService])
 ], PetsController);
 //# sourceMappingURL=pets.controller.js.map

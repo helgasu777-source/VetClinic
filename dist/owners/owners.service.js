@@ -22,6 +22,12 @@ let OwnersService = class OwnersService {
     constructor(ownersRepository) {
         this.ownersRepository = ownersRepository;
     }
+    async findAll() {
+        return this.ownersRepository.find();
+    }
+    async findById(id) {
+        return this.ownersRepository.findOne({ where: { id } });
+    }
     async findByPhone(phone) {
         return this.ownersRepository.findOne({ where: { phone } });
     }

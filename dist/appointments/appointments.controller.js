@@ -15,38 +15,23 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppointmentsController = void 0;
 const common_1 = require("@nestjs/common");
 const appointment_entity_1 = require("./entities/appointment.entity");
-const appointment_status_enum_1 = require("./enums/appointment-status.enum");
+const appointments_service_1 = require("./appointments.service");
 let AppointmentsController = class AppointmentsController {
-    getAll() {
-        const app1 = new appointment_entity_1.Appointment();
-        app1.id = 1;
-        app1.appointmentDate = new Date('2026-12-25T10:00:00');
-        app1.status = appointment_status_enum_1.AppointmentStatus.SCHEDULED;
-        app1.notes = 'Плановая ежегодная вакцинация';
-        app1.petId = 1;
-        app1.vetClinicId = 1;
-        const app2 = new appointment_entity_1.Appointment();
-        app2.id = 2;
-        app2.appointmentDate = new Date('2026-12-25T12:30:00');
-        app2.status = appointment_status_enum_1.AppointmentStatus.COMPLETED;
-        app2.notes = 'Осмотр лапы после прогулки';
-        app2.petId = 2;
-        app2.vetClinicId = 2;
-        return [app1, app2];
+    appointmentsService;
+    constructor(appointmentsService) {
+        this.appointmentsService = appointmentsService;
     }
-    getById(id) {
-        const appointment = new appointment_entity_1.Appointment();
-        appointment.id = Number(id);
-        appointment.appointmentDate = new Date('2026-12-25T10:00:00');
-        appointment.status = appointment_status_enum_1.AppointmentStatus.SCHEDULED;
-        appointment.notes = 'Плановая ежегодная вакцинация';
-        appointment.petId = 1;
-        appointment.vetClinicId = 1;
-        return appointment;
+    findAll() {
+        return this.appointmentsService.findAll();
+    }
+    findById(id) {
+        return this.appointmentsService.findById(id);
     }
     create(newAppointment) {
-        newAppointment.id = 3;
-        return newAppointment;
+        return {
+            ...newAppointment,
+            id: 3,
+        };
     }
 };
 exports.AppointmentsController = AppointmentsController;
@@ -54,15 +39,15 @@ __decorate([
     (0, common_1.Get)(),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
-    __metadata("design:returntype", Array)
-], AppointmentsController.prototype, "getAll", null);
+    __metadata("design:returntype", Promise)
+], AppointmentsController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", appointment_entity_1.Appointment)
-], AppointmentsController.prototype, "getById", null);
+    __metadata("design:paramtypes", [Number]),
+    __metadata("design:returntype", Promise)
+], AppointmentsController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
@@ -71,6 +56,7 @@ __decorate([
     __metadata("design:returntype", appointment_entity_1.Appointment)
 ], AppointmentsController.prototype, "create", null);
 exports.AppointmentsController = AppointmentsController = __decorate([
-    (0, common_1.Controller)('appointments')
+    (0, common_1.Controller)('appointments'),
+    __metadata("design:paramtypes", [appointments_service_1.AppointmentsService])
 ], AppointmentsController);
 //# sourceMappingURL=appointments.controller.js.map

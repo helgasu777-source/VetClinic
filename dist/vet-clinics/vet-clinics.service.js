@@ -12,6 +12,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.VetClinicsService = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
@@ -21,16 +22,22 @@ let VetClinicsService = class VetClinicsService {
     constructor(vetClinicsRepository) {
         this.vetClinicsRepository = vetClinicsRepository;
     }
+    async findAll() {
+        return this.vetClinicsRepository.find();
+    }
+    async findById(id) {
+        return this.vetClinicsRepository.findOne({ where: { id } });
+    }
     async searchByAddress(addressPart) {
         return this.vetClinicsRepository.find({
             where: { address: (0, typeorm_2.ILike)(`%${addressPart}%`) },
         });
     }
 };
-VetClinicsService = __decorate([
+exports.VetClinicsService = VetClinicsService;
+exports.VetClinicsService = VetClinicsService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, typeorm_1.InjectRepository)(vet_clinic_entity_1.VetClinic)),
     __metadata("design:paramtypes", [typeorm_2.Repository])
 ], VetClinicsService);
-exports.default = VetClinicsService;
 //# sourceMappingURL=vet-clinics.service.js.map

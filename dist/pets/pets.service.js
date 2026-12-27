@@ -22,6 +22,12 @@ let PetsService = class PetsService {
     constructor(petsRepository) {
         this.petsRepository = petsRepository;
     }
+    async findAll() {
+        return this.petsRepository.find();
+    }
+    async findById(id) {
+        return this.petsRepository.findOne({ where: { id } });
+    }
     async findBySpecies(species) {
         return this.petsRepository.find({ where: { species } });
     }

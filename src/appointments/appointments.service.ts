@@ -11,6 +11,17 @@ export class AppointmentsService {
         private readonly appointmentsRepository: Repository<Appointment>,
     ) {}
 
+    // Получить список всех записей на приём из PostgreSQL
+    async findAll(): Promise<Appointment[]> {
+        return this.appointmentsRepository.find();
+    }
+
+    // Найти одну запись на приём по ID
+    async findById(id: number): Promise<Appointment | null> {
+        return this.appointmentsRepository.findOne({ where: { id } });
+    }
+
+    // Кастомный метод из ДЗ №09
     async findScheduledAppointments(): Promise<Appointment[]> {
         return this.appointmentsRepository.find({
             where: { status: AppointmentStatus.SCHEDULED },

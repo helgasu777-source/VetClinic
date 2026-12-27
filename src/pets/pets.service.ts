@@ -11,6 +11,17 @@ export class PetsService {
         private readonly petsRepository: Repository<Pet>,
     ) {}
 
+    // Получить список всех питомцев из PostgreSQL
+    async findAll(): Promise<Pet[]> {
+        return this.petsRepository.find();
+    }
+
+    // Найти одного питомца по ID
+    async findById(id: number): Promise<Pet | null> {
+        return this.petsRepository.findOne({ where: { id } });
+    }
+
+    // Кастомные методы из ДЗ №09
     async findBySpecies(species: PetSpecies): Promise<Pet[]> {
         return this.petsRepository.find({ where: { species } });
     }
