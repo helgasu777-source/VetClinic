@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateOwnerDto = void 0;
 const swagger_1 = require("@nestjs/swagger");
+const class_validator_1 = require("class-validator");
 class CreateOwnerDto {
     fullName;
     phone;
@@ -19,14 +20,20 @@ class CreateOwnerDto {
 exports.CreateOwnerDto = CreateOwnerDto;
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 'Иванов Иван Иванович', description: 'ФИО владельца' }),
+    (0, class_validator_1.IsString)({ message: 'ФИО должно быть строкой' }),
+    (0, class_validator_1.IsNotEmpty)({ message: 'ФИО не может быть пустым' }),
+    (0, class_validator_1.MinLength)(3, { message: 'ФИО должно содержать минимум 3 символа' }),
     __metadata("design:type", String)
 ], CreateOwnerDto.prototype, "fullName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ example: '+49-117-777-88-99', description: 'Контактный телефон' }),
+    (0, swagger_1.ApiProperty)({ example: '+49-177-700-81-94', description: 'Контактный телефон' }),
+    (0, class_validator_1.IsString)({ message: 'Телефон должен быть строкой' }),
+    (0, class_validator_1.IsNotEmpty)({ message: 'Телефон не может быть пустым' }),
     __metadata("design:type", String)
 ], CreateOwnerDto.prototype, "phone", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ example: 'ivanov_new@gmail.com', description: 'Электронная почта' }),
+    (0, swagger_1.ApiProperty)({ example: 'ivanov@example.com', description: 'Электронная почта' }),
+    (0, class_validator_1.IsEmail)({}, { message: 'Некорректный формат электронной почты' }),
     __metadata("design:type", String)
 ], CreateOwnerDto.prototype, "email", void 0);
 //# sourceMappingURL=create-owner.dto.js.map
