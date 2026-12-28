@@ -10,8 +10,9 @@ exports.VetClinicsModule = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const vet_clinics_controller_1 = require("./vet-clinics.controller");
-const vet_clinic_entity_1 = require("./entities/vet-clinic.entity");
 const vet_clinics_service_1 = require("./vet-clinics.service");
+const vet_clinic_entity_1 = require("./entities/vet-clinic.entity");
+const vet_clinics_mapper_1 = require("./mappers/vet-clinics.mapper");
 let VetClinicsModule = class VetClinicsModule {
 };
 exports.VetClinicsModule = VetClinicsModule;
@@ -19,7 +20,7 @@ exports.VetClinicsModule = VetClinicsModule = __decorate([
     (0, common_1.Module)({
         imports: [typeorm_1.TypeOrmModule.forFeature([vet_clinic_entity_1.VetClinic])],
         controllers: [vet_clinics_controller_1.VetClinicsController],
-        providers: [vet_clinics_service_1.VetClinicsService],
+        providers: [vet_clinics_service_1.VetClinicsService, vet_clinics_mapper_1.VetClinicsMapper],
     })
 ], VetClinicsModule);
 //# sourceMappingURL=vet-clinics.module.js.map

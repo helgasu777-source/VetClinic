@@ -1,9 +1,12 @@
-import { Pet } from './entities/pet.entity';
 import { PetsService } from './pets.service';
+import { PetsMapper } from './mappers/pets.mapper';
+import { CreatePetDto } from './dto/create-pet.dto';
+import { PetResponseDto } from './dto/pet-response.dto';
 export declare class PetsController {
     private readonly petsService;
-    constructor(petsService: PetsService);
-    findAll(): Promise<Pet[]>;
-    findById(id: number): Promise<Pet | null>;
-    create(newPet: Pet): Pet;
+    private readonly petsMapper;
+    constructor(petsService: PetsService, petsMapper: PetsMapper);
+    findAll(): Promise<PetResponseDto[]>;
+    findById(id: number): Promise<PetResponseDto>;
+    create(createPetDto: CreatePetDto): PetResponseDto;
 }

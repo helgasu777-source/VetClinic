@@ -14,35 +14,51 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PetsController = void 0;
 const common_1 = require("@nestjs/common");
-const pet_entity_1 = require("./entities/pet.entity");
+const swagger_1 = require("@nestjs/swagger");
 const pets_service_1 = require("./pets.service");
+const pets_mapper_1 = require("./mappers/pets.mapper");
+const create_pet_dto_1 = require("./dto/create-pet.dto");
+const pet_response_dto_1 = require("./dto/pet-response.dto");
+const pet_entity_1 = require("./entities/pet.entity");
 let PetsController = class PetsController {
     petsService;
-    constructor(petsService) {
+    petsMapper;
+    constructor(petsService, petsMapper) {
         this.petsService = petsService;
+        this.petsMapper = petsMapper;
     }
-    findAll() {
-        return this.petsService.findAll();
+    async findAll() {
+        const pets = await this.petsService.findAll();
+        return this.petsMapper.mapToResponseDtoList(pets);
     }
-    findById(id) {
-        return this.petsService.findById(id);
+    async findById(id) {
+        const pet = await this.petsService.findById(id);
+        if (!pet) {
+            throw new common_1.NotFoundException(`Питомец с id=${id} не найден`);
+        }
+        return this.petsMapper.mapToResponseDto(pet);
     }
-    create(newPet) {
-        return {
-            ...newPet,
-            id: 3,
-        };
+    create(createPetDto) {
+        const pet = new pet_entity_1.Pet();
+        pet.id = 3;
+        pet.name = createPetDto.name;
+        pet.species = createPetDto.species;
+        pet.birthDate = createPetDto.birthDate;
+        pet.ownerId = createPetDto.ownerId;
+        return this.petsMapper.mapToResponseDto(pet);
     }
 };
 exports.PetsController = PetsController;
 __decorate([
     (0, common_1.Get)(),
+    (0, swagger_1.ApiResponse)({ status: 200, type: [pet_response_dto_1.PetResponseDto] }),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], PetsController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
+    (0, swagger_1.ApiResponse)({ status: 200, type: pet_response_dto_1.PetResponseDto }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Number]),
@@ -50,13 +66,16 @@ __decorate([
 ], PetsController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
+    (0, swagger_1.ApiResponse)({ status: 201, type: pet_response_dto_1.PetResponseDto }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [pet_entity_1.Pet]),
-    __metadata("design:returntype", pet_entity_1.Pet)
+    __metadata("design:paramtypes", [create_pet_dto_1.CreatePetDto]),
+    __metadata("design:returntype", pet_response_dto_1.PetResponseDto)
 ], PetsController.prototype, "create", null);
 exports.PetsController = PetsController = __decorate([
+    (0, swagger_1.ApiTags)('Pets (Питомцы)'),
     (0, common_1.Controller)('pets'),
-    __metadata("design:paramtypes", [pets_service_1.PetsService])
+    __metadata("design:paramtypes", [pets_service_1.PetsService,
+        pets_mapper_1.PetsMapper])
 ], PetsController);
 //# sourceMappingURL=pets.controller.js.map

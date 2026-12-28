@@ -10,8 +10,9 @@ exports.OwnersModule = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const owners_controller_1 = require("./owners.controller");
-const owner_entity_1 = require("./entities/owner.entity");
 const owners_service_1 = require("./owners.service");
+const owner_entity_1 = require("./entities/owner.entity");
+const owners_mapper_1 = require("./mappers/owners.mapper");
 let OwnersModule = class OwnersModule {
 };
 exports.OwnersModule = OwnersModule;
@@ -19,7 +20,7 @@ exports.OwnersModule = OwnersModule = __decorate([
     (0, common_1.Module)({
         imports: [typeorm_1.TypeOrmModule.forFeature([owner_entity_1.Owner])],
         controllers: [owners_controller_1.OwnersController],
-        providers: [owners_service_1.OwnersService],
+        providers: [owners_service_1.OwnersService, owners_mapper_1.OwnersMapper],
     })
 ], OwnersModule);
 //# sourceMappingURL=owners.module.js.map

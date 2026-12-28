@@ -14,35 +14,50 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.OwnersController = void 0;
 const common_1 = require("@nestjs/common");
-const owner_entity_1 = require("./entities/owner.entity");
+const swagger_1 = require("@nestjs/swagger");
 const owners_service_1 = require("./owners.service");
+const owners_mapper_1 = require("./mappers/owners.mapper");
+const create_owner_dto_1 = require("./dto/create-owner.dto");
+const owner_response_dto_1 = require("./dto/owner-response.dto");
+const owner_entity_1 = require("./entities/owner.entity");
 let OwnersController = class OwnersController {
     ownersService;
-    constructor(ownersService) {
+    ownersMapper;
+    constructor(ownersService, ownersMapper) {
         this.ownersService = ownersService;
+        this.ownersMapper = ownersMapper;
     }
-    findAll() {
-        return this.ownersService.findAll();
+    async findAll() {
+        const owners = await this.ownersService.findAll();
+        return this.ownersMapper.mapToResponseDtoList(owners);
     }
-    findById(id) {
-        return this.ownersService.findById(id);
+    async findById(id) {
+        const owner = await this.ownersService.findById(id);
+        if (!owner) {
+            throw new common_1.NotFoundException(`Владелец с id=${id} не найден`);
+        }
+        return this.ownersMapper.mapToResponseDto(owner);
     }
-    create(newOwner) {
-        return {
-            ...newOwner,
-            id: 3,
-        };
+    create(createOwnerDto) {
+        const owner = new owner_entity_1.Owner();
+        owner.id = 3;
+        owner.fullName = createOwnerDto.fullName;
+        owner.phone = createOwnerDto.phone;
+        owner.email = createOwnerDto.email;
+        return this.ownersMapper.mapToResponseDto(owner);
     }
 };
 exports.OwnersController = OwnersController;
 __decorate([
     (0, common_1.Get)(),
+    (0, swagger_1.ApiResponse)({ status: 200, type: [owner_response_dto_1.OwnerResponseDto] }),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], OwnersController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
+    (0, swagger_1.ApiResponse)({ status: 200, type: owner_response_dto_1.OwnerResponseDto }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Number]),
@@ -50,13 +65,16 @@ __decorate([
 ], OwnersController.prototype, "findById", null);
 __decorate([
     (0, common_1.Post)(),
+    (0, swagger_1.ApiResponse)({ status: 201, type: owner_response_dto_1.OwnerResponseDto }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [owner_entity_1.Owner]),
-    __metadata("design:returntype", owner_entity_1.Owner)
+    __metadata("design:paramtypes", [create_owner_dto_1.CreateOwnerDto]),
+    __metadata("design:returntype", owner_response_dto_1.OwnerResponseDto)
 ], OwnersController.prototype, "create", null);
 exports.OwnersController = OwnersController = __decorate([
+    (0, swagger_1.ApiTags)('Owners (Владельцы)'),
     (0, common_1.Controller)('owners'),
-    __metadata("design:paramtypes", [owners_service_1.OwnersService])
+    __metadata("design:paramtypes", [owners_service_1.OwnersService,
+        owners_mapper_1.OwnersMapper])
 ], OwnersController);
 //# sourceMappingURL=owners.controller.js.map

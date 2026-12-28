@@ -1,9 +1,12 @@
-import { VetClinic } from './entities/vet-clinic.entity';
 import { VetClinicsService } from './vet-clinics.service';
+import { VetClinicsMapper } from './mappers/vet-clinics.mapper';
+import { CreateVetClinicDto } from './dto/create-vet-clinic.dto';
+import { VetClinicResponseDto } from './dto/vet-clinic-response.dto';
 export declare class VetClinicsController {
     private readonly vetClinicsService;
-    constructor(vetClinicsService: VetClinicsService);
-    findAll(): Promise<VetClinic[]>;
-    findById(id: number): Promise<VetClinic | null>;
-    create(newClinic: VetClinic): VetClinic;
+    private readonly vetClinicsMapper;
+    constructor(vetClinicsService: VetClinicsService, vetClinicsMapper: VetClinicsMapper);
+    findAll(): Promise<VetClinicResponseDto[]>;
+    findById(id: number): Promise<VetClinicResponseDto>;
+    create(createClinicDto: CreateVetClinicDto): VetClinicResponseDto;
 }
