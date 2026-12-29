@@ -17,6 +17,8 @@ const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
 const vet_clinic_entity_1 = require("./entities/vet-clinic.entity");
+const vet_clinic_not_found_exception_1 = require("./exceptions/vet-clinic-not-found.exception");
+const vet_clinic_already_exists_exception_1 = require("./exceptions/vet-clinic-already-exists.exception");
 let VetClinicsService = class VetClinicsService {
     vetClinicsRepository;
     constructor(vetClinicsRepository) {
@@ -26,12 +28,19 @@ let VetClinicsService = class VetClinicsService {
         return this.vetClinicsRepository.find();
     }
     async findById(id) {
-        return this.vetClinicsRepository.findOne({ where: { id } });
+        const clinic = await this.vetClinicsRepository.findOne({ where: { id } });
+        if (!clinic) {
+            throw new vet_clinic_not_found_exception_1.VetClinicNotFoundException(id);
+        }
+        return clinic;
     }
-    async searchByAddress(addressPart) {
-        return this.vetClinicsRepository.find({
-            where: { address: (0, typeorm_2.ILike)(`%${addressPart}%`) },
-        });
+    async create(dto) {
+        const existingClinic = await this.vetClinicsRepository.findOne({ where: { address: dto.address } });
+        if (existingClinic) {
+            throw new vet_clinic_already_exists_exception_1.VetClinicAlreadyExistsException(dto.address);
+        }
+        const clinic = this.vetClinicsRepository.create(dto);
+        return this.vetClinicsRepository.save(clinic);
     }
 };
 exports.VetClinicsService = VetClinicsService;

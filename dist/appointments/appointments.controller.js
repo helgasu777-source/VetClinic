@@ -19,8 +19,6 @@ const appointments_service_1 = require("./appointments.service");
 const appointments_mapper_1 = require("./mappers/appointments.mapper");
 const create_appointment_dto_1 = require("./dto/create-appointment.dto");
 const appointment_response_dto_1 = require("./dto/appointment-response.dto");
-const appointment_entity_1 = require("./entities/appointment.entity");
-const appointment_status_enum_1 = require("./enums/appointment-status.enum");
 let AppointmentsController = class AppointmentsController {
     appointmentsService;
     appointmentsMapper;
@@ -34,19 +32,10 @@ let AppointmentsController = class AppointmentsController {
     }
     async findById(id) {
         const appointment = await this.appointmentsService.findById(id);
-        if (!appointment) {
-            throw new common_1.NotFoundException(`Запись на приём с id=${id} не найдена`);
-        }
         return this.appointmentsMapper.mapToResponseDto(appointment);
     }
-    create(createAppointmentDto) {
-        const appointment = new appointment_entity_1.Appointment();
-        appointment.id = 3;
-        appointment.appointmentDate = createAppointmentDto.appointmentDate;
-        appointment.status = appointment_status_enum_1.AppointmentStatus.SCHEDULED;
-        appointment.notes = createAppointmentDto.notes;
-        appointment.petId = createAppointmentDto.petId;
-        appointment.vetClinicId = createAppointmentDto.vetClinicId;
+    async create(createAppointmentDto) {
+        const appointment = await this.appointmentsService.create(createAppointmentDto);
         return this.appointmentsMapper.mapToResponseDto(appointment);
     }
 };
@@ -72,7 +61,7 @@ __decorate([
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_appointment_dto_1.CreateAppointmentDto]),
-    __metadata("design:returntype", appointment_response_dto_1.AppointmentResponseDto)
+    __metadata("design:returntype", Promise)
 ], AppointmentsController.prototype, "create", null);
 exports.AppointmentsController = AppointmentsController = __decorate([
     (0, swagger_1.ApiTags)('Appointments (Записи на приём)'),

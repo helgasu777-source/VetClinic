@@ -17,28 +17,45 @@ const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
 const pet_entity_1 = require("./entities/pet.entity");
+const pet_not_found_exception_1 = require("./exceptions/pet-not-found.exception");
+const pet_birth_date_in_future_exception_1 = require("./exceptions/pet-birth-date-in-future.exception");
+const owner_not_found_exception_1 = require("../owners/exceptions/owner-not-found.exception");
+const owner_entity_1 = require("../owners/entities/owner.entity");
 let PetsService = class PetsService {
     petsRepository;
-    constructor(petsRepository) {
+    ownersRepository;
+    constructor(petsRepository, ownersRepository) {
         this.petsRepository = petsRepository;
+        this.ownersRepository = ownersRepository;
     }
     async findAll() {
         return this.petsRepository.find();
     }
     async findById(id) {
-        return this.petsRepository.findOne({ where: { id } });
+        const pet = await this.petsRepository.findOne({ where: { id } });
+        if (!pet) {
+            throw new pet_not_found_exception_1.PetNotFoundException(id);
+        }
+        return pet;
     }
-    async findBySpecies(species) {
-        return this.petsRepository.find({ where: { species } });
-    }
-    async findByOwnerId(ownerId) {
-        return this.petsRepository.find({ where: { ownerId } });
+    async create(dto) {
+        if (new Date(dto.birthDate) > new Date()) {
+            throw new pet_birth_date_in_future_exception_1.PetBirthDateInFutureException();
+        }
+        const owner = await this.ownersRepository.findOne({ where: { id: dto.ownerId } });
+        if (!owner) {
+            throw new owner_not_found_exception_1.OwnerNotFoundException(dto.ownerId);
+        }
+        const pet = this.petsRepository.create(dto);
+        return this.petsRepository.save(pet);
     }
 };
 exports.PetsService = PetsService;
 exports.PetsService = PetsService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, typeorm_1.InjectRepository)(pet_entity_1.Pet)),
-    __metadata("design:paramtypes", [typeorm_2.Repository])
+    __param(1, (0, typeorm_1.InjectRepository)(owner_entity_1.Owner)),
+    __metadata("design:paramtypes", [typeorm_2.Repository,
+        typeorm_2.Repository])
 ], PetsService);
 //# sourceMappingURL=pets.service.js.map

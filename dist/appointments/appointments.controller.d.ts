@@ -8,5 +8,5 @@ export declare class AppointmentsController {
     constructor(appointmentsService: AppointmentsService, appointmentsMapper: AppointmentsMapper);
     findAll(): Promise<AppointmentResponseDto[]>;
     findById(id: number): Promise<AppointmentResponseDto>;
-    create(createAppointmentDto: CreateAppointmentDto): AppointmentResponseDto;
+    create(createAppointmentDto: CreateAppointmentDto): Promise<AppointmentResponseDto>;
 }

@@ -8,5 +8,5 @@ export declare class OwnersController {
     constructor(ownersService: OwnersService, ownersMapper: OwnersMapper);
     findAll(): Promise<OwnerResponseDto[]>;
     findById(id: number): Promise<OwnerResponseDto>;
-    create(createOwnerDto: CreateOwnerDto): OwnerResponseDto;
+    create(createOwnerDto: CreateOwnerDto): Promise<OwnerResponseDto>;
 }

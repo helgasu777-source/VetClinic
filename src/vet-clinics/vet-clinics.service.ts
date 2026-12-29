@@ -1,7 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { ILike, Repository } from 'typeorm';
+import { Repository } from 'typeorm';
 import { VetClinic } from './entities/vet-clinic.entity';
+import { CreateVetClinicDto } from './dto/create-vet-clinic.dto';
+import { VetClinicNotFoundException } from './exceptions/vet-clinic-not-found.exception';
+import { VetClinicAlreadyExistsException } from './exceptions/vet-clinic-already-exists.exception';
 
 @Injectable()
 export class VetClinicsService {
@@ -10,20 +13,25 @@ export class VetClinicsService {
         private readonly vetClinicsRepository: Repository<VetClinic>,
     ) {}
 
-    // Получить список всех клиник из PostgreSQL
     async findAll(): Promise<VetClinic[]> {
         return this.vetClinicsRepository.find();
     }
 
-    // Найти одну клинику по ID
-    async findById(id: number): Promise<VetClinic | null> {
-        return this.vetClinicsRepository.findOne({ where: { id } });
+    async findById(id: number): Promise<VetClinic> {
+        const clinic = await this.vetClinicsRepository.findOne({ where: { id } });
+        if (!clinic) {
+            throw new VetClinicNotFoundException(id);
+        }
+        return clinic;
     }
 
-    // Кастомный метод из ДЗ №09
-    async searchByAddress(addressPart: string): Promise<VetClinic[]> {
-        return this.vetClinicsRepository.find({
-            where: { address: ILike(`%${addressPart}%`) },
-        });
+    async create(dto: CreateVetClinicDto): Promise<VetClinic> {
+        const existingClinic = await this.vetClinicsRepository.findOne({ where: { address: dto.address } });
+        if (existingClinic) {
+            throw new VetClinicAlreadyExistsException(dto.address);
+        }
+
+        const clinic = this.vetClinicsRepository.create(dto);
+        return this.vetClinicsRepository.save(clinic);
     }
 }

@@ -17,6 +17,8 @@ const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
 const owner_entity_1 = require("./entities/owner.entity");
+const owner_not_found_exception_1 = require("./exceptions/owner-not-found.exception");
+const owner_already_exists_exception_1 = require("./exceptions/owner-already-exists.exception");
 let OwnersService = class OwnersService {
     ownersRepository;
     constructor(ownersRepository) {
@@ -26,10 +28,19 @@ let OwnersService = class OwnersService {
         return this.ownersRepository.find();
     }
     async findById(id) {
-        return this.ownersRepository.findOne({ where: { id } });
+        const owner = await this.ownersRepository.findOne({ where: { id } });
+        if (!owner) {
+            throw new owner_not_found_exception_1.OwnerNotFoundException(id);
+        }
+        return owner;
     }
-    async findByPhone(phone) {
-        return this.ownersRepository.findOne({ where: { phone } });
+    async create(dto) {
+        const existingOwner = await this.ownersRepository.findOne({ where: { phone: dto.phone } });
+        if (existingOwner) {
+            throw new owner_already_exists_exception_1.OwnerAlreadyExistsException(dto.phone);
+        }
+        const owner = this.ownersRepository.create(dto);
+        return this.ownersRepository.save(owner);
     }
 };
 exports.OwnersService = OwnersService;

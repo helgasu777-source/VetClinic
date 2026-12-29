@@ -19,7 +19,6 @@ const pets_service_1 = require("./pets.service");
 const pets_mapper_1 = require("./mappers/pets.mapper");
 const create_pet_dto_1 = require("./dto/create-pet.dto");
 const pet_response_dto_1 = require("./dto/pet-response.dto");
-const pet_entity_1 = require("./entities/pet.entity");
 let PetsController = class PetsController {
     petsService;
     petsMapper;
@@ -33,18 +32,10 @@ let PetsController = class PetsController {
     }
     async findById(id) {
         const pet = await this.petsService.findById(id);
-        if (!pet) {
-            throw new common_1.NotFoundException(`Питомец с id=${id} не найден`);
-        }
         return this.petsMapper.mapToResponseDto(pet);
     }
-    create(createPetDto) {
-        const pet = new pet_entity_1.Pet();
-        pet.id = 3;
-        pet.name = createPetDto.name;
-        pet.species = createPetDto.species;
-        pet.birthDate = createPetDto.birthDate;
-        pet.ownerId = createPetDto.ownerId;
+    async create(createPetDto) {
+        const pet = await this.petsService.create(createPetDto);
         return this.petsMapper.mapToResponseDto(pet);
     }
 };
@@ -70,7 +61,7 @@ __decorate([
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_pet_dto_1.CreatePetDto]),
-    __metadata("design:returntype", pet_response_dto_1.PetResponseDto)
+    __metadata("design:returntype", Promise)
 ], PetsController.prototype, "create", null);
 exports.PetsController = PetsController = __decorate([
     (0, swagger_1.ApiTags)('Pets (Питомцы)'),

@@ -8,5 +8,5 @@ export declare class VetClinicsController {
     constructor(vetClinicsService: VetClinicsService, vetClinicsMapper: VetClinicsMapper);
     findAll(): Promise<VetClinicResponseDto[]>;
     findById(id: number): Promise<VetClinicResponseDto>;
-    create(createClinicDto: CreateVetClinicDto): VetClinicResponseDto;
+    create(createClinicDto: CreateVetClinicDto): Promise<VetClinicResponseDto>;
 }

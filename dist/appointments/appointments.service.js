@@ -18,27 +18,67 @@ const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
 const appointment_entity_1 = require("./entities/appointment.entity");
 const appointment_status_enum_1 = require("./enums/appointment-status.enum");
+const appointment_not_found_exception_1 = require("./exceptions/appointment-not-found.exception");
+const appointment_slot_already_booked_exception_1 = require("./exceptions/appointment-slot-already-booked.exception");
+const pet_entity_1 = require("../pets/entities/pet.entity");
+const vet_clinic_entity_1 = require("../vet-clinics/entities/vet-clinic.entity");
+const pet_not_found_exception_1 = require("../pets/exceptions/pet-not-found.exception");
+const vet_clinic_not_found_exception_1 = require("../vet-clinics/exceptions/vet-clinic-not-found.exception");
 let AppointmentsService = class AppointmentsService {
     appointmentsRepository;
-    constructor(appointmentsRepository) {
+    petsRepository;
+    vetClinicsRepository;
+    constructor(appointmentsRepository, petsRepository, vetClinicsRepository) {
         this.appointmentsRepository = appointmentsRepository;
+        this.petsRepository = petsRepository;
+        this.vetClinicsRepository = vetClinicsRepository;
     }
     async findAll() {
         return this.appointmentsRepository.find();
     }
     async findById(id) {
-        return this.appointmentsRepository.findOne({ where: { id } });
+        const appointment = await this.appointmentsRepository.findOne({ where: { id } });
+        if (!appointment) {
+            throw new appointment_not_found_exception_1.AppointmentNotFoundException(id);
+        }
+        return appointment;
     }
-    async findScheduledAppointments() {
-        return this.appointmentsRepository.find({
-            where: { status: appointment_status_enum_1.AppointmentStatus.SCHEDULED },
+    async create(dto) {
+        const pet = await this.petsRepository.findOne({ where: { id: dto.petId } });
+        if (!pet) {
+            throw new pet_not_found_exception_1.PetNotFoundException(dto.petId);
+        }
+        const clinic = await this.vetClinicsRepository.findOne({ where: { id: dto.vetClinicId } });
+        if (!clinic) {
+            throw new vet_clinic_not_found_exception_1.VetClinicNotFoundException(dto.vetClinicId);
+        }
+        const appointmentDate = new Date(dto.appointmentDate);
+        const conflict = await this.appointmentsRepository.findOne({
+            where: {
+                vetClinicId: dto.vetClinicId,
+                appointmentDate,
+                status: appointment_status_enum_1.AppointmentStatus.SCHEDULED,
+            },
         });
+        if (conflict) {
+            throw new appointment_slot_already_booked_exception_1.AppointmentSlotAlreadyBookedException(dto.vetClinicId, appointmentDate);
+        }
+        const appointment = this.appointmentsRepository.create({
+            ...dto,
+            appointmentDate,
+            status: appointment_status_enum_1.AppointmentStatus.SCHEDULED,
+        });
+        return this.appointmentsRepository.save(appointment);
     }
 };
 exports.AppointmentsService = AppointmentsService;
 exports.AppointmentsService = AppointmentsService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, typeorm_1.InjectRepository)(appointment_entity_1.Appointment)),
-    __metadata("design:paramtypes", [typeorm_2.Repository])
+    __param(1, (0, typeorm_1.InjectRepository)(pet_entity_1.Pet)),
+    __param(2, (0, typeorm_1.InjectRepository)(vet_clinic_entity_1.VetClinic)),
+    __metadata("design:paramtypes", [typeorm_2.Repository,
+        typeorm_2.Repository,
+        typeorm_2.Repository])
 ], AppointmentsService);
 //# sourceMappingURL=appointments.service.js.map

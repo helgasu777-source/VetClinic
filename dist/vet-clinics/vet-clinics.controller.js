@@ -19,7 +19,6 @@ const vet_clinics_service_1 = require("./vet-clinics.service");
 const vet_clinics_mapper_1 = require("./mappers/vet-clinics.mapper");
 const create_vet_clinic_dto_1 = require("./dto/create-vet-clinic.dto");
 const vet_clinic_response_dto_1 = require("./dto/vet-clinic-response.dto");
-const vet_clinic_entity_1 = require("./entities/vet-clinic.entity");
 let VetClinicsController = class VetClinicsController {
     vetClinicsService;
     vetClinicsMapper;
@@ -33,17 +32,10 @@ let VetClinicsController = class VetClinicsController {
     }
     async findById(id) {
         const clinic = await this.vetClinicsService.findById(id);
-        if (!clinic) {
-            throw new common_1.NotFoundException(`Клиника с id=${id} не найдена`);
-        }
         return this.vetClinicsMapper.mapToResponseDto(clinic);
     }
-    create(createClinicDto) {
-        const clinic = new vet_clinic_entity_1.VetClinic();
-        clinic.id = 3;
-        clinic.name = createClinicDto.name;
-        clinic.address = createClinicDto.address;
-        clinic.phone = createClinicDto.phone;
+    async create(createClinicDto) {
+        const clinic = await this.vetClinicsService.create(createClinicDto);
         return this.vetClinicsMapper.mapToResponseDto(clinic);
     }
 };
@@ -69,7 +61,7 @@ __decorate([
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_vet_clinic_dto_1.CreateVetClinicDto]),
-    __metadata("design:returntype", vet_clinic_response_dto_1.VetClinicResponseDto)
+    __metadata("design:returntype", Promise)
 ], VetClinicsController.prototype, "create", null);
 exports.VetClinicsController = VetClinicsController = __decorate([
     (0, swagger_1.ApiTags)('VetClinics (Ветеринарные клиники)'),

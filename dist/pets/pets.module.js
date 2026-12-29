@@ -13,12 +13,13 @@ const pets_controller_1 = require("./pets.controller");
 const pets_service_1 = require("./pets.service");
 const pet_entity_1 = require("./entities/pet.entity");
 const pets_mapper_1 = require("./mappers/pets.mapper");
+const owner_entity_1 = require("../owners/entities/owner.entity");
 let PetsModule = class PetsModule {
 };
 exports.PetsModule = PetsModule;
 exports.PetsModule = PetsModule = __decorate([
     (0, common_1.Module)({
-        imports: [typeorm_1.TypeOrmModule.forFeature([pet_entity_1.Pet])],
+        imports: [typeorm_1.TypeOrmModule.forFeature([pet_entity_1.Pet, owner_entity_1.Owner])],
         controllers: [pets_controller_1.PetsController],
         providers: [pets_service_1.PetsService, pets_mapper_1.PetsMapper],
     })

@@ -8,5 +8,5 @@ export declare class PetsController {
     constructor(petsService: PetsService, petsMapper: PetsMapper);
     findAll(): Promise<PetResponseDto[]>;
     findById(id: number): Promise<PetResponseDto>;
-    create(createPetDto: CreatePetDto): PetResponseDto;
+    create(createPetDto: CreatePetDto): Promise<PetResponseDto>;
 }
