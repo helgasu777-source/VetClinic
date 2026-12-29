@@ -1,15 +1,17 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
+import type { LoggerService } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
 import { Repository } from 'typeorm';
+import { Pet } from '../pets/entities/pet.entity';
+import { PetNotFoundException } from '../pets/exceptions/pet-not-found.exception';
+import { VetClinic } from '../vet-clinics/entities/vet-clinic.entity';
+import { VetClinicNotFoundException } from '../vet-clinics/exceptions/vet-clinic-not-found.exception';
+import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { Appointment } from './entities/appointment.entity';
 import { AppointmentStatus } from './enums/appointment-status.enum';
-import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { AppointmentNotFoundException } from './exceptions/appointment-not-found.exception';
 import { AppointmentSlotAlreadyBookedException } from './exceptions/appointment-slot-already-booked.exception';
-import { Pet } from '../pets/entities/pet.entity';
-import { VetClinic } from '../vet-clinics/entities/vet-clinic.entity';
-import { PetNotFoundException } from '../pets/exceptions/pet-not-found.exception';
-import { VetClinicNotFoundException } from '../vet-clinics/exceptions/vet-clinic-not-found.exception';
 
 @Injectable()
 export class AppointmentsService {
@@ -20,9 +22,12 @@ export class AppointmentsService {
         private readonly petsRepository: Repository<Pet>,
         @InjectRepository(VetClinic)
         private readonly vetClinicsRepository: Repository<VetClinic>,
+        @Inject(WINSTON_MODULE_NEST_PROVIDER)
+        private readonly logger: LoggerService,
     ) {}
 
     async findAll(): Promise<Appointment[]> {
+        this.logger.debug?.('Fetching all appointments from database', AppointmentsService.name);
         return this.appointmentsRepository.find();
     }
 
@@ -55,6 +60,10 @@ export class AppointmentsService {
         });
 
         if (conflict) {
+            this.logger.warn(
+                `Slot conflict for vetClinic ${dto.vetClinicId} at ${appointmentDate.toISOString()}`,
+                AppointmentsService.name,
+            );
             throw new AppointmentSlotAlreadyBookedException(dto.vetClinicId, appointmentDate);
         }
 
@@ -63,6 +72,12 @@ export class AppointmentsService {
             appointmentDate,
             status: AppointmentStatus.SCHEDULED,
         });
-        return this.appointmentsRepository.save(appointment);
+        const savedAppointment = await this.appointmentsRepository.save(appointment);
+
+        this.logger.log(
+            `Appointment ${savedAppointment.id} was scheduled for pet ${savedAppointment.petId} at clinic ${savedAppointment.vetClinicId}`,
+            AppointmentsService.name,
+        );
+        return savedAppointment;
     }
 }

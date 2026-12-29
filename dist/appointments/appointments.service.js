@@ -11,29 +11,34 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
+var AppointmentsService_1;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppointmentsService = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
+const nest_winston_1 = require("nest-winston");
 const typeorm_2 = require("typeorm");
+const pet_entity_1 = require("../pets/entities/pet.entity");
+const pet_not_found_exception_1 = require("../pets/exceptions/pet-not-found.exception");
+const vet_clinic_entity_1 = require("../vet-clinics/entities/vet-clinic.entity");
+const vet_clinic_not_found_exception_1 = require("../vet-clinics/exceptions/vet-clinic-not-found.exception");
 const appointment_entity_1 = require("./entities/appointment.entity");
 const appointment_status_enum_1 = require("./enums/appointment-status.enum");
 const appointment_not_found_exception_1 = require("./exceptions/appointment-not-found.exception");
 const appointment_slot_already_booked_exception_1 = require("./exceptions/appointment-slot-already-booked.exception");
-const pet_entity_1 = require("../pets/entities/pet.entity");
-const vet_clinic_entity_1 = require("../vet-clinics/entities/vet-clinic.entity");
-const pet_not_found_exception_1 = require("../pets/exceptions/pet-not-found.exception");
-const vet_clinic_not_found_exception_1 = require("../vet-clinics/exceptions/vet-clinic-not-found.exception");
-let AppointmentsService = class AppointmentsService {
+let AppointmentsService = AppointmentsService_1 = class AppointmentsService {
     appointmentsRepository;
     petsRepository;
     vetClinicsRepository;
-    constructor(appointmentsRepository, petsRepository, vetClinicsRepository) {
+    logger;
+    constructor(appointmentsRepository, petsRepository, vetClinicsRepository, logger) {
         this.appointmentsRepository = appointmentsRepository;
         this.petsRepository = petsRepository;
         this.vetClinicsRepository = vetClinicsRepository;
+        this.logger = logger;
     }
     async findAll() {
+        this.logger.debug?.('Fetching all appointments from database', AppointmentsService_1.name);
         return this.appointmentsRepository.find();
     }
     async findById(id) {
@@ -61,6 +66,7 @@ let AppointmentsService = class AppointmentsService {
             },
         });
         if (conflict) {
+            this.logger.warn(`Slot conflict for vetClinic ${dto.vetClinicId} at ${appointmentDate.toISOString()}`, AppointmentsService_1.name);
             throw new appointment_slot_already_booked_exception_1.AppointmentSlotAlreadyBookedException(dto.vetClinicId, appointmentDate);
         }
         const appointment = this.appointmentsRepository.create({
@@ -68,17 +74,20 @@ let AppointmentsService = class AppointmentsService {
             appointmentDate,
             status: appointment_status_enum_1.AppointmentStatus.SCHEDULED,
         });
-        return this.appointmentsRepository.save(appointment);
+        const savedAppointment = await this.appointmentsRepository.save(appointment);
+        this.logger.log(`Appointment ${savedAppointment.id} was scheduled for pet ${savedAppointment.petId} at clinic ${savedAppointment.vetClinicId}`, AppointmentsService_1.name);
+        return savedAppointment;
     }
 };
 exports.AppointmentsService = AppointmentsService;
-exports.AppointmentsService = AppointmentsService = __decorate([
+exports.AppointmentsService = AppointmentsService = AppointmentsService_1 = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, typeorm_1.InjectRepository)(appointment_entity_1.Appointment)),
     __param(1, (0, typeorm_1.InjectRepository)(pet_entity_1.Pet)),
     __param(2, (0, typeorm_1.InjectRepository)(vet_clinic_entity_1.VetClinic)),
+    __param(3, (0, common_1.Inject)(nest_winston_1.WINSTON_MODULE_NEST_PROVIDER)),
     __metadata("design:paramtypes", [typeorm_2.Repository,
         typeorm_2.Repository,
-        typeorm_2.Repository])
+        typeorm_2.Repository, Object])
 ], AppointmentsService);
 //# sourceMappingURL=appointments.service.js.map

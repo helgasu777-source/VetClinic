@@ -1,0 +1,19 @@
+2026-12-29 03:37:47 [INFO] [RoutesResolver] AppController {/}:
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/, GET} route
+2026-12-29 03:37:47 [INFO] [RoutesResolver] OwnersController {/owners}:
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/owners, GET} route
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/owners/:id, GET} route
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/owners, POST} route
+2026-12-29 03:37:47 [INFO] [RoutesResolver] PetsController {/pets}:
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/pets, GET} route
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/pets/:id, GET} route
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/pets, POST} route
+2026-12-29 03:37:47 [INFO] [RoutesResolver] VetClinicsController {/vet-clinics}:
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/vet-clinics, GET} route
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/vet-clinics/:id, GET} route
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/vet-clinics, POST} route
+2026-12-29 03:37:47 [INFO] [RoutesResolver] AppointmentsController {/appointments}:
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/appointments, GET} route
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/appointments/:id, GET} route
+2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/appointments, POST} route
+2026-12-29 03:37:47 [INFO] [NestApplication] Nest application successfully started

@@ -1,12 +1,14 @@
-import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { Inject, Injectable } from '@nestjs/common';
+import type { LoggerService } from '@nestjs/common';
+import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
 import { Repository } from 'typeorm';
-import { Pet } from './entities/pet.entity';
-import { CreatePetDto } from './dto/create-pet.dto';
-import { PetNotFoundException } from './exceptions/pet-not-found.exception';
-import { PetBirthDateInFutureException } from './exceptions/pet-birth-date-in-future.exception';
-import { OwnerNotFoundException } from '../owners/exceptions/owner-not-found.exception';
 import { Owner } from '../owners/entities/owner.entity';
+import { OwnerNotFoundException } from '../owners/exceptions/owner-not-found.exception';
+import { CreatePetDto } from './dto/create-pet.dto';
+import { Pet } from './entities/pet.entity';
+import { PetBirthDateInFutureException } from './exceptions/pet-birth-date-in-future.exception';
+import { PetNotFoundException } from './exceptions/pet-not-found.exception';
 
 @Injectable()
 export class PetsService {
@@ -15,9 +17,12 @@ export class PetsService {
         private readonly petsRepository: Repository<Pet>,
         @InjectRepository(Owner)
         private readonly ownersRepository: Repository<Owner>,
+        @Inject(WINSTON_MODULE_NEST_PROVIDER)
+        private readonly logger: LoggerService,
     ) {}
 
     async findAll(): Promise<Pet[]> {
+        this.logger.debug?.('Fetching all pets from database', PetsService.name);
         return this.petsRepository.find();
     }
 
@@ -31,6 +36,7 @@ export class PetsService {
 
     async create(dto: CreatePetDto): Promise<Pet> {
         if (new Date(dto.birthDate) > new Date()) {
+            this.logger.warn(`Invalid birthDate provided for new pet`, PetsService.name);
             throw new PetBirthDateInFutureException();
         }
 
@@ -40,6 +46,12 @@ export class PetsService {
         }
 
         const pet = this.petsRepository.create(dto);
-        return this.petsRepository.save(pet);
+        const savedPet = await this.petsRepository.save(pet);
+
+        this.logger.log(
+            `Pet ${savedPet.id} (${savedPet.species}) was registered for owner ${savedPet.ownerId}`,
+            PetsService.name,
+        );
+        return savedPet;
     }
 }
