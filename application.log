@@ -17,3 +17,21 @@
 2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/appointments/:id, GET} route
 2026-12-29 03:37:47 [INFO] [RouterExplorer] Mapped {/appointments, POST} route
 2026-12-29 03:37:47 [INFO] [NestApplication] Nest application successfully started
+2027-01-01 17:36:19 [DEBUG] [VetClinicsService] Fetching all vet clinics from database
+2027-01-01 17:36:19 [INFO] [VetClinicsService] Vet clinic 1 ("VetClinic Северная") was opened
+2027-01-01 17:36:19 [ERROR] [GlobalExceptionFilter] GET /vet-clinics/999 -> 404: Vet clinic with id 999 was not found
+2027-01-01 17:36:19 [WARN] [VetClinicsService] Duplicate vet clinic creation attempt at existing address (clinicId=1)
+2027-01-01 17:36:19 [ERROR] [GlobalExceptionFilter] POST /vet-clinics -> 409: Vet clinic at address "ул. Ленина, д. 10" already exists
+2027-01-01 17:36:21 [INFO] [PetsService] Pet 1 (DOG) was registered for owner 1
+2027-01-01 17:36:21 [ERROR] [GlobalExceptionFilter] GET /pets/999 -> 404: Pet with id 999 was not found
+2027-01-01 17:36:21 [ERROR] [GlobalExceptionFilter] POST /pets -> 400: Кличка должна содержать минимум 2 символа, Кличка не может быть пустой, ID владельца должен быть положительным числом
+2027-01-01 17:36:22 [INFO] [AppointmentsService] Appointment 1 was scheduled for pet 1 at clinic 1
+2027-01-01 17:36:22 [DEBUG] [AppointmentsService] Fetching all appointments from database
+2027-01-01 17:36:23 [ERROR] [GlobalExceptionFilter] POST /appointments -> 400: Запись на приём возможна только в рабочие часы клиники: с 09:00 до 20:00
+2027-01-01 17:36:23 [WARN] [AppointmentsService] Slot conflict for vetClinic 1 at 2026-12-30T14:00:00.000Z
+2027-01-01 17:36:23 [ERROR] [GlobalExceptionFilter] POST /appointments -> 409: Time slot 2026-12-30T14:00:00.000Z in vet clinic 1 is already booked
+2027-01-01 17:36:24 [DEBUG] [OwnersService] Fetching all pet owners from database
+2027-01-01 17:36:24 [INFO] [OwnersService] Owner 1 was registered
+2027-01-01 17:36:24 [ERROR] [GlobalExceptionFilter] GET /owners/999 -> 404: Owner with id 999 was not found
+2027-01-01 17:36:24 [WARN] [OwnersService] Attempt to register duplicate owner with existing phone (existing ownerId=1)
+2027-01-01 17:36:24 [ERROR] [GlobalExceptionFilter] POST /owners -> 409: Owner with phone +49-177-999-00-11 already exists

@@ -35,7 +35,7 @@ import { AppointmentsModule } from './appointments/appointments.module';
       port: 5432,
       username: 'postgres',
       password: 'qwerty123', // <-- Оставьте ваш актуальный пароль от PostgreSQL
-      database: 'vet_clinic_db',
+      database: process.env.DB_NAME || 'vet_clinic_db', // <-- Если задан DB_NAME, берём тестовую БД
       autoLoadEntities: true,
       synchronize: true,
     }),
